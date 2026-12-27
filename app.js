@@ -10,6 +10,28 @@
 
   const t = (key) => (DATA.i18n[lang] && DATA.i18n[lang][key]) || key;
 
+  const phoneSpan = (tel) =>
+    `<span dir="ltr" style="unicode-bidi:isolate;display:inline-block;" class="mono">${tel}</span>`;
+
+  const formatInlinePhones = (str) =>
+    String(str).replace(/\+\d[\d\s]{7,}/g, (m) => phoneSpan(m.trim()));
+
+  function formatSpecValue(row, val) {
+    const enKey = (row.en || "").toLowerCase();
+    if (enKey.includes("sku")) {
+      return `<span dir="ltr" style="unicode-bidi:isolate;display:inline-block;" class="mono">${val}</span>`;
+    }
+    if (enKey === "dimensions" || enKey === "weight") {
+      if (lang === "en") {
+        return `<span dir="ltr" style="unicode-bidi:isolate;display:inline-block;" class="mono">${val}</span>`;
+      }
+      return String(val).replace(/(\d+(?:\.\d+)?(?:\s*×\s*\d+(?:\.\d+)?)*)/g, (m) =>
+        `<span dir="ltr" style="unicode-bidi:isolate;display:inline-block;" class="mono">${m}</span>`
+      );
+    }
+    return val;
+  }
+
   function fireLeadConversion(type, label, extra = {}) {
     // Meta Pixel #2593433507575301 Lead event hook
     if (typeof window.fbq === "function") {
@@ -97,7 +119,7 @@
         <div class="p-swatches" aria-hidden="true">
           ${p.colors.map((c) => `<span class="p-swatch-dot" style="background:${c.hex}" title="${lang === "ar" ? c.ar : c.en}"></span>`).join("")}
         </div>
-        <div class="p-code" dir="ltr">${p.model}</div>
+        <div class="p-code"><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;" class="mono">${p.model}</span></div>
         <h3 class="p-name"><a href="${url(`products/${p.slug}/`)}">${name}</a></h3>
         <p class="p-specs">${summary}</p>
         <div class="p-actions">
@@ -116,7 +138,13 @@
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const k = el.getAttribute("data-i18n");
-      if (DATA.i18n[lang][k]) el.textContent = DATA.i18n[lang][k];
+      const val = DATA.i18n[lang][k];
+      if (!val) return;
+      if (/\+\d[\d\s]{7,}/.test(val)) {
+        el.innerHTML = formatInlinePhones(val);
+      } else {
+        el.textContent = val;
+      }
     });
     document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
       const k = el.getAttribute("data-i18n-placeholder");
@@ -131,26 +159,30 @@
     const heroTitle = document.getElementById("heroTitle");
     if (!heroTitle) return;
 
-    const heroSection = document.getElementById("heroSection");
     const heroLearnLink = document.getElementById("heroLearnLink");
     const waHero = document.getElementById("heroWaCta");
-    const heroChips = document.getElementById("heroChips");
+    const heroSpecs = document.getElementById("heroSpecs");
+    const heroSku = document.getElementById("heroSku");
 
     const renderSlide = (idx) => {
       activeSlide = (idx + DATA.heroSlides.length) % DATA.heroSlides.length;
       const s = DATA.heroSlides[activeSlide];
       const copy = s[lang];
-      const isLight = s.theme === "light";
-      if (heroSection) heroSection.classList.toggle("is-light", isLight);
-      if (waHero) waHero.className = isLight ? "btn-shami" : "btn-white";
+      if (waHero) waHero.className = "btn-shami";
       if (heroLearnLink && s.slug) heroLearnLink.href = url(`products/${s.slug}/`);
 
       document.getElementById("heroLabel").textContent = copy.label;
+      if (heroSku) heroSku.textContent = s.dims ? `${s.sku} · ${s.dims}` : (s.sku || "");
       heroTitle.textContent = copy.title;
       document.getElementById("heroSub").textContent = copy.sub;
-      if (heroChips) {
-        heroChips.innerHTML = [copy.chip1, copy.chip2, copy.chip3]
-          .map((ch) => `<span class="hero-chip">${ch}</span>`)
+      if (heroSpecs && Array.isArray(copy.specs)) {
+        heroSpecs.innerHTML = copy.specs
+          .map((sp) => `
+            <div class="hero-spec-cell" role="listitem">
+              <span class="hero-spec-label">${sp.label}</span>
+              <span class="hero-spec-val">${sp.val}</span>
+            </div>
+          `)
           .join("");
       }
 
@@ -207,7 +239,7 @@
             <a href="${url(`products/${p.slug}/`)}" class="bento-img-wrap">
               <img src="${url(p.gallery[0])}" alt="${name}" loading="lazy" width="320" height="320">
             </a>
-            <div class="bento-sku" dir="ltr">${p.model}</div>
+            <div class="bento-sku"><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;" class="mono">${p.model}</span></div>
             <h3 class="bento-title"><a href="${url(`products/${p.slug}/`)}">${name}</a></h3>
             <p class="bento-meta">${lang === "ar" ? p.summaryAr : p.summaryEn}</p>
             <div class="bento-actions">
@@ -427,7 +459,7 @@
           <div class="pdp-gallery">
             <div class="pdp-main-stage">
               <img id="pdpMainImg" src="${url(product.gallery[imgIdx])}" alt="${name}" width="500" height="500">
-              <span class="pdp-slide-count" dir="ltr">${imgIdx + 1} / ${product.gallery.length}</span>
+              <span class="pdp-slide-count mono" dir="ltr" style="unicode-bidi:isolate;display:inline-block;">${imgIdx + 1} / ${product.gallery.length}</span>
             </div>
             ${product.gallery.length > 1 ? `
               <div class="pdp-thumbs">
@@ -442,7 +474,7 @@
 
           <div class="pdp-info">
             <div class="pdp-warranty-badge">${wBadge}</div>
-            <div class="pdp-model-code"><span dir="ltr">SKU: ${activeSku}</span></div>
+            <div class="pdp-model-code"><span dir="ltr" style="unicode-bidi:isolate;display:inline-block;" class="mono">SKU: ${activeSku}</span></div>
             <h1 class="pdp-title">${name}</h1>
             <p class="pdp-desc">${desc}</p>
 
@@ -473,7 +505,7 @@
               </select>
               <div class="nearest-dealer-box">
                 <div><strong>${t("pdp.nearestLabel")}</strong> ${nearest.name}</div>
-                <div>${nearest.addr} | <span dir="ltr">${nearest.tel}</span></div>
+                <div>${nearest.addr} | ${phoneSpan(nearest.tel)}</div>
               </div>
             </div>
 
@@ -483,7 +515,7 @@
                 <span>${activeColorName} | ${govLabel}</span>
               </div>
               <button type="button" class="btn-wa-primary" id="pdpWaBtn">${t("pdp.waCta")}</button>
-              <p class="pdp-cta-note">${t("pdp.waNote")}</p>
+              <p class="pdp-cta-note">${formatInlinePhones(t("pdp.waNote"))}</p>
             </div>
           </div>
         </div>
@@ -495,7 +527,7 @@
               ${product.specs.map((row) => `
                 <tr>
                   <th>${lang === "ar" ? row.ar : row.en}</th>
-                  <td>${lang === "ar" ? row.vAr : row.vEn}</td>
+                  <td>${formatSpecValue(row, lang === "ar" ? row.vAr : row.vEn)}</td>
                 </tr>
               `).join("")}
             </tbody>
@@ -569,7 +601,7 @@
             </div>
             <p class="branch-addr">${addr}</p>
             <div class="branch-actions">
-              <a href="tel:${m.tel}" class="branch-btn-call" dir="ltr">${m.displayTel}</a>
+              <a href="tel:${m.tel}" class="branch-btn-call">${phoneSpan(m.displayTel)}</a>
               <a href="${waUrl}" target="_blank" rel="noopener" class="branch-btn-wa">${t("dealers.wa")}</a>
               <a href="${mapUrl}" target="_blank" rel="noopener" class="branch-btn-map">${t("dealers.map")}</a>
             </div>
@@ -618,7 +650,7 @@
             </div>
             <p class="branch-addr">${addr}</p>
             <div class="branch-actions">
-              <a href="tel:${d.tel}" class="branch-btn-call" dir="ltr">${d.displayTel}</a>
+              <a href="tel:${d.tel}" class="branch-btn-call">${phoneSpan(d.displayTel)}</a>
               <a href="${waUrl}" target="_blank" rel="noopener" class="branch-btn-wa">${t("dealers.wa")}</a>
             </div>
           </article>

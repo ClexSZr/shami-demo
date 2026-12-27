@@ -44,64 +44,82 @@ window.SHAMI_DATA = {
     {
       img: "/assets/tija-717-ti.webp",
       slug: "water-dispenser-tija-717",
-      theme: "dark",
+      sku: "Tija 717-TI",
+      dims: "41×33×104 cm",
+      theme: "light",
       ar: {
         label: "مبردات الماء شامي | كفالة المصنع 3 سنوات",
         title: "مبرد الماء تيجا 717 ديجيتال مع فريزر",
         sub: "ضاغط LG أصلي مع خزانات ستانلس ستيل صحي SUS304، شاشة تحكم رقمية، وقفل أمان للأطفال.",
-        chip1: "ضاغط LG أصلي",
-        chip2: "ستانلس SUS304",
-        chip3: "كفالة 3 سنوات"
+        specs: [
+          { label: "الضاغط والتبريد", val: "ضاغط LG أصلي" },
+          { label: "خزانات الماء", val: "ستانلس SUS304" },
+          { label: "كفالة المصنع", val: "3 سنوات رسمية" }
+        ]
       },
       en: {
         label: "Shami Water Dispensers | 3-Year Factory Warranty",
         title: "Tija 717 Digital Dispenser with Freezer",
         sub: "Genuine LG compressor with food-grade SUS304 stainless steel tanks, digital temperature control, and child safety lock.",
-        chip1: "LG Compressor",
-        chip2: "SUS304 Tanks",
-        chip3: "3-Year Warranty"
+        specs: [
+          { label: "Compressor", val: "Genuine LG · R134a" },
+          { label: "Water Tanks", val: "Food-Grade SUS304" },
+          { label: "Factory Warranty", val: "3 Years Official" }
+        ]
       }
     },
     {
       img: "/assets/nayer-8.webp",
       slug: "exhaust-fan-nayer-8-inches",
+      sku: "CVE-1920",
+      dims: "8\" · Ø 18 cm",
       theme: "light",
       ar: {
         label: "شفاطات الحمام والمطبخ | تهوية وإنارة معاً",
         title: "مروحة الشفط ناير 8 إنش بإنارة مدمجة",
         sub: "تهوية وإنارة في جهاز واحد لفتحة دائرية 18 سم، قابلة للتركيب على الجدار أو الزجاج أو دكتات الهواء.",
-        chip1: "فتحة دائرية 18 سم",
-        chip2: "تهوية + إنارة LED",
-        chip3: "كفالة 3 سنوات"
+        specs: [
+          { label: "فتحة التركيب", val: "دائرية 18 سم" },
+          { label: "الوظيفة", val: "تهوية + إنارة LED" },
+          { label: "كفالة المصنع", val: "3 سنوات رسمية" }
+        ]
       },
       en: {
         label: "Kitchen & Bathroom Ventilation | Airflow + Lighting",
         title: "Nayer 8-Inch Exhaust Fan with Built-in Light",
         sub: "Ventilation and LED illumination in a single unit for a round 18 cm opening, installable on wall, glass, or duct.",
-        chip1: "18 cm Opening",
-        chip2: "Fan + LED Ring",
-        chip3: "3-Year Warranty"
+        specs: [
+          { label: "Cutout Size", val: "18 cm Round" },
+          { label: "Dual Function", val: "Airflow + LED Ring" },
+          { label: "Factory Warranty", val: "3 Years Official" }
+        ]
       }
     },
     {
       img: "/assets/abha-18-1.webp",
       slug: "wall-fan-abha-eco-18-inches",
-      theme: "dark",
+      sku: "SFER-3818",
+      dims: "52.5×20×53.5 cm",
+      theme: "light",
       ar: {
         label: "المراوح المنزلية | محرك انفيرتر BLDC موفّر للطاقة",
         title: "المروحة الجدارية أبها 18 إنش تحكم ايكو",
         sub: "9 سرعات منها Turbo و Twin Turbo، جهاز تحكم عن بُعد مع مؤقت 9 ساعات، وذاكرة تحفظ الإعدادات عند انقطاع الكهرباء.",
-        chip1: "محرك انفيرتر BLDC",
-        chip2: "9 سرعات + ريموت",
-        chip3: "ذاكرة انقطاع الكهرباء"
+        specs: [
+          { label: "نوع المحرك", val: "انفيرتر BLDC" },
+          { label: "السرعات والتحكم", val: "9 سرعات + ريموت" },
+          { label: "المؤقت والذاكرة", val: "9 ساعات + حفظ الإعدادات" }
+        ]
       },
       en: {
         label: "Home Cooling | Energy-Saving BLDC Inverter",
         title: "Abha 18-Inch Eco Inverter Wall Fan",
         sub: "9 speeds including Turbo and Twin Turbo, remote control with 9-hour timer, and auto-memory after power outages.",
-        chip1: "BLDC Inverter",
-        chip2: "9 Speeds + Remote",
-        chip3: "Power-Cut Memory"
+        specs: [
+          { label: "Motor Type", val: "BLDC Inverter" },
+          { label: "Speeds & Control", val: "9 Speeds + Remote" },
+          { label: "Timer & Memory", val: "9h · Outage Memory" }
+        ]
       }
     }
   ],
