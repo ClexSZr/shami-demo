@@ -1,0 +1,8 @@
+/shop /products/ 301
+/shop/ /products/ 301
+/product-catalog /products/ 301
+/product-catalog/ /products/ 301
+/where-to-buy /dealers/ 301
+/where-to-buy/ /dealers/ 301
+/cart /products/ 301
+/checkout /products/ 301
